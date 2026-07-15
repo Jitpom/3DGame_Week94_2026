@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using UnityEngine;
 
 public class BallMovement : MonoBehaviour
@@ -8,7 +9,7 @@ public class BallMovement : MonoBehaviour
     private void Start()
     {
         Debug.Log("Hello World!");
-        i = 0;
+        // i = 0;
         healthPoints = 120;
         PowerUp();
     }
@@ -16,12 +17,22 @@ public class BallMovement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        Debug.Log("Update!, " + i.ToString());
-        i++;
+        // Debug.Log("Update!, " + i.ToString());
+        // i++;
+    }
+
+    private void OnCollisionEnter(Collision other)
+    {
+        Debug.Log("I hit something.");
     }
 
     public void PowerUp()
     {
         healthPoints = healthPoints + 10;
+    }
+
+    public void Dead()
+    {
+        Debug.Log("I'm dead.");
     }
 }
