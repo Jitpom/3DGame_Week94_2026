@@ -24,7 +24,14 @@ public class BallMovement : MonoBehaviour
     {
         Debug.Log("I hit " + other.gameObject.name);
         Debug.Log("I am " + gameObject.name);
-
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            healthPoints = healthPoints - 10;
+            if (healthPoints <= 0)
+            {
+                Dead();
+            }
+        }
     }
 
     public void PowerUp()
