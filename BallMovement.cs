@@ -4,11 +4,13 @@ public class BallMovement : MonoBehaviour
 {
     private int i;
     public int healthPoints;
+    public GameObject prefab;
 
     private Rigidbody rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
+        SpawnBob();
         Debug.Log("Hello World!");
         // i = 0;
         healthPoints = 120;
@@ -16,6 +18,18 @@ public class BallMovement : MonoBehaviour
 
         //Get the rigidbody component attached to this game object and store the reference to "rb".
         rb = GetComponent<Rigidbody>(); 
+    }
+
+    public void SpawnBob()
+    {
+        int n = 5;
+        for (int i = 0; i<n; i++)
+        {
+            GameObject newBob = Instantiate(prefab, new Vector3(i*5, 0, 0), Quaternion.identity);     
+            newBob.name = "JaneDoe" + i.ToString();     
+
+            Destroy(newBob, 2f*i); // Destroy the newBob object after 5 seconds
+        }
     }
 
     private void FixedUpdate() 
