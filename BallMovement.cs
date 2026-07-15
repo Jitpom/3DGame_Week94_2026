@@ -47,6 +47,10 @@ public class BallMovement : MonoBehaviour
             }
             Debug.Log(healthPoints);
         }
+        else if (other.gameObject.CompareTag("Balls"))
+        {
+            Debug.Log("I hit another ball.");
+        }
     }
 
     public void PowerUp()
