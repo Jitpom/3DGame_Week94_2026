@@ -22,7 +22,9 @@ public class BallMovement : MonoBehaviour
 
     private void OnCollisionEnter(Collision other)
     {
-        Debug.Log("I hit something.");
+        Debug.Log("I hit " + other.gameObject.name);
+        Debug.Log("I am " + gameObject.name);
+
     }
 
     public void PowerUp()
