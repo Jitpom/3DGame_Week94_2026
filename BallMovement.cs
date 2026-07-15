@@ -53,6 +53,14 @@ public class BallMovement : MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Wall"))
+        {
+            other.gameObject.SetActive(false);
+        }
+    }
+
     public void PowerUp()
     {
         healthPoints = healthPoints + 10;
