@@ -1,9 +1,10 @@
+using System.Diagnostics;
 using UnityEngine;
 
 public class BallMovement : MonoBehaviour
 {
     private int i;
-    private int healthPoints;
+    public int healthPoints;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
@@ -31,6 +32,7 @@ public class BallMovement : MonoBehaviour
             {
                 Dead();
             }
+            Debug.Log(healthPoints);
         }
     }
 
