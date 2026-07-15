@@ -4,6 +4,8 @@ public class BallMovement : MonoBehaviour
 {
     private int i;
     public int healthPoints;
+
+    private Rigidbody rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
     {
@@ -11,6 +13,17 @@ public class BallMovement : MonoBehaviour
         // i = 0;
         healthPoints = 120;
         PowerUp();
+
+        //Get the rigidbody component attached to this game object and store the reference to "rb".
+        rb = GetComponent<Rigidbody>(); 
+    }
+
+    private void FixedUpdate() 
+    {
+        if (Input.GetKey(KeyCode.Space))
+        {
+            rb.AddForce(Vector3.forward * 10f, ForceMode.Impulse);
+        }
     }
 
     // Update is called once per frame
@@ -19,6 +32,7 @@ public class BallMovement : MonoBehaviour
         // Debug.Log("Update!, " + i.ToString());
         // i++;
     }
+
 
     private void OnCollisionEnter(Collision other)
     {
